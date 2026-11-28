@@ -297,12 +297,14 @@ function factsFor(e){
 }
 
 /* ---------- "on this day" history (Wikipedia) ---------- */
+var GRIM=/\b(wars?|warfare|battles?|kill\w*|dead|deaths?|die[sd]?|dying|massacr\w*|murder\w*|assassin\w*|bomb\w*|attack\w*|terror\w*|genocid\w*|holocaust|crash\w*|disasters?|earthquakes?|hurricanes?|floods?|flooding|fires?|explo(?:sion|de)\w*|execut\w*|riot\w*|shoot\w*|shot|gunm[ae]n|hijack\w*|invad\w*|invasions?|sieges?|coup|famine|plague|epidemic|pandemic|s[aiu]nk|sinks|sinking|shipwreck\w*|wreck\w*|derail\w*|collaps\w*|hostages?|kidnap\w*|rap(?:e|ed|es|ist)|slave\w*|lynch\w*|suicid\w*|nazis?|troops|army|armies|military|rebels?|rebellion|uprising|casualt\w*|victims?|wound\w*|injur\w*|prison\w*|arrest\w*|convict\w*|sentenced|tornado\w*|cyclones?|typhoons?|tsunamis?|erupt\w*|missiles?|torpedo\w*|surrender\w*|occupation|crisis|concentration camp|ghetto|deport\w*|persecut\w*|pogrom\w*|drown\w*|perish\w*|fatal\w*|tragedy|slaughter\w*|stabb\w*|poison\w*|hang(?:ed|ing)|behead\w*|torture\w*|abus\w*|molest\w*|criminal|killer|dictator|gangster|mobster|traffick\w*|cartel|scandal|impeach\w*|burn\w*|destroy\w*|destruction|capture[sd]?|defeat\w*|conquer\w*|raid\w*|ambush\w*|mutin\w*|guerrilla|militants?|insurgen\w*|airstrikes?|shelling|sanctions|civil unrest|stampede|outbreak|cholera|smallpox|aids|hiv|cancer|famine|starv\w*|refugees?|expel\w*|expuls\w*|apartheid|segregat\w*|racis\w*|ku klux klan)\b/i;
+function light(t){return !GRIM.test(t)}
 var otd={};
 function history(m,d){
   var k=pad(m)+'/'+pad(d);
   if(otd[k])return otd[k];
   return otd[k]=(async function(){
-    try{var c=sessionStorage.getItem('otd:'+k);if(c)return JSON.parse(c)}catch(e){}
+    try{var c=sessionStorage.getItem('otd2:'+k);if(c)return JSON.parse(c)}catch(e){}
     var bases=['https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/','https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/all/'];
     for(var i=0;i<bases.length;i++){
       try{
@@ -310,11 +312,11 @@ function history(m,d){
         var r=await fetch(bases[i]+k,{signal:ctl.signal});clearTimeout(tm);
         if(!r.ok)continue;
         var j=await r.json(),seen={},ev=[];
-        (j.selected||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:1})}});
-        (j.events||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:0})}});
-        var bi=(j.births||[]).filter(function(x){return x&&x.text&&x.year>0}).map(function(x){return {y:x.year,t:x.text}});
+        (j.selected||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]&&light(x.text)){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:1})}});
+        (j.events||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]&&light(x.text)){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:0})}});
+        var bi=(j.births||[]).filter(function(x){return x&&x.text&&x.year>0&&light(x.text)}).map(function(x){return {y:x.year,t:x.text}});
         var out={ev:ev,bi:bi};
-        try{sessionStorage.setItem('otd:'+k,JSON.stringify(out))}catch(e){}
+        try{sessionStorage.setItem('otd2:'+k,JSON.stringify(out))}catch(e){}
         return out;
       }catch(e){}
     }
