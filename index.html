@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Happened on the Day I Was Born | Vintage Newspaper Keepsake</title>
+<meta name="description" content="Turn any birthday into a vintage newspaper front page. Framable 8.5x11 keepsake, instant print-at-home PDF.">
+<meta property="og:title" content="What Happened on the Day I Was Born">
+<meta property="og:description" content="A personalized vintage newspaper front page for birthdays, anniversaries, reunions and graduations. Print at home in minutes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#27211c; --desk2:#322a23; --cream:#f5eddc; --paper:#f2e8d2; --ink:#1b1713;
+  --red:#9b2c1f; --red-dark:#7c2117; --line:#d8ccb2; --muted:#6d6252;
+  --serif:'Old Standard TT',Georgia,'Times New Roman',serif;
+  --display:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--cream);font-family:var(--serif);font-size:17px;line-height:1.45}
+.hero{text-align:center;padding:30px 18px 8px;max-width:900px;margin:0 auto}
+.kicker{margin:0;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#d9b98a}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,48px);line-height:1.08;margin:8px 0 6px;text-wrap:balance}
+.hero .sub{margin:0 0 14px;font-style:italic;font-size:19px;color:#e6dac3}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0}
+.badges span{border:1px solid #6b5c49;border-radius:999px;padding:4px 13px;font-size:14px;color:#efe3cc}
+.badges span.price{background:var(--red);border-color:var(--red);font-weight:700}
+.banner{display:none;max-width:1180px;margin:14px auto 0;padding:11px 16px;background:#e3efd9;color:#1f3a14;border-left:5px solid #3d7a28;font-weight:700}
+body.paid .banner{display:block}
+.layout{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:26px;max-width:1220px;margin:20px auto 0;padding:0 18px 30px;align-items:start}
+.panel{background:var(--cream);color:var(--ink);padding:20px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.panel h2{font-family:var(--display);font-size:20px;margin:0 0 10px}
+.panel h2.gap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:12px 0 4px}
+label small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+input[type=text],input[type=date],input[type=url],textarea{width:100%;font:inherit;font-size:17px;padding:9px 10px;border:1px solid #b7a98c;border-radius:3px;background:#fffdf7;color:var(--ink)}
+textarea{resize:vertical;min-height:70px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2f6fb3;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;padding:6px 11px;border:1px solid #b7a98c;border-radius:999px;background:#fffdf7;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px;text-transform:none;letter-spacing:0;font-weight:400}
+.cta{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{display:block;width:100%;text-align:center;font-family:var(--display);font-weight:700;font-size:19px;padding:14px 12px;border:0;border-radius:4px;cursor:pointer;text-decoration:none;background:var(--red);color:#fff}
+.btn:hover{background:var(--red-dark)}
+.btn.alt{background:var(--ink)}
+.btn.small{font-size:15px;padding:9px 10px;margin-top:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.err{color:var(--red-dark);font-weight:700;font-size:14px;margin:8px 0 0;white-space:pre-line}
+.ok{color:#2c6a1b;font-weight:700;font-size:14px;margin:8px 0 0}
+body.locked .when-open, body:not(.locked) .when-locked{display:none}
+#studio{display:none}
+body.studio #studio{display:block}
+.cap{margin:0 0 10px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#d9b98a;text-align:center}
+.preview{min-width:0}
+#stage{--s:1;display:flex;flex-direction:column;align-items:center;gap:22px}
+.sheet-wrap{width:calc(816px*var(--s));height:calc(1056px*var(--s));box-shadow:0 14px 40px rgba(0,0,0,.5);flex:none}
+.pagefoot{text-align:center;font-size:14px;color:#b9aa91;padding:0 18px 30px}
+
+/* ---------- the newspaper sheet ---------- */
+.sheet{width:816px;height:1056px;position:relative;overflow:hidden;transform:scale(var(--s));transform-origin:0 0;
+  background:radial-gradient(ellipse at 50% 40%,#f6eedb 0%,var(--paper) 62%,#e6d8b9 100%);color:var(--ink);font-family:var(--serif);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+#stage.notint .sheet{background:#fff}
+.paper{position:absolute;top:38px;right:40px;bottom:30px;left:40px;display:flex;flex-direction:column}
+.mast{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:12px;align-items:center;padding-bottom:6px;border-bottom:4px double var(--ink)}
+.ear{border:1px solid var(--ink);padding:6px 4px;font-size:9.5px;line-height:1.4;text-align:center;text-transform:uppercase;letter-spacing:.1em}
+.np-title{font-family:'UnifrakturMaguntia','Old English Text MT',var(--display);font-weight:400;font-size:60px;line-height:1.05;margin:0;text-align:center;white-space:nowrap;overflow:hidden}
+.dateline{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-bottom:1px solid var(--ink);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.dateline span{overflow:hidden;text-overflow:ellipsis}
+.lead{font-family:var(--display);font-weight:900;font-size:62px;line-height:1.04;text-transform:uppercase;text-align:center;margin:12px 0 2px;white-space:nowrap;overflow:hidden;overflow-wrap:anywhere}
+.deck{font-style:italic;font-size:17px;text-align:center;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:16px}
+.story,.side{min-height:0;overflow:hidden}
+.side{border-left:1px solid var(--ink);padding-left:15px}
+.body{columns:2;column-gap:18px;column-rule:1px solid rgba(27,23,19,.4)}
+.body p{font-size:14.6px;line-height:1.46;text-align:justify;hyphens:auto;margin:0 0 7px}
+.story.tight .body p{font-size:12.2px;line-height:1.36}
+.body p:first-child::first-letter{font-family:var(--display);font-weight:900;font-size:43px;line-height:.82;float:left;padding:4px 6px 0 0}
+.sec{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin:0 0 7px;padding:4px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.note{margin:10px 0 12px;padding:11px 16px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;text-align:center}
+.note h3{font-family:var(--display);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 5px}
+.note p{font-style:italic;font-size:15px;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.births ul,.hist ul{list-style:none;margin:0;padding:0}
+.births ul{columns:2;column-gap:18px}
+.births li,.hist li{font-size:12px;line-height:1.36;margin:0 0 6px;break-inside:avoid}
+.births b,.hist b{font-family:var(--display)}
+.hist .star{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.glance{width:100%;border-collapse:collapse;margin:0 0 12px}
+.glance th,.glance td{font-size:11.3px;padding:3.5px 0;border-bottom:1px dotted rgba(27,23,19,.55);vertical-align:top}
+.glance th{text-align:left;font-weight:400;text-transform:uppercase;letter-spacing:.07em;font-size:9.6px;padding-right:8px;white-space:nowrap}
+.glance td{text-align:right;font-weight:700}
+.filler{margin-top:18px;text-align:center;font-style:italic;font-size:20px;line-height:1.35;padding:18px 6px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.foot{margin-top:8px;padding-top:5px;border-top:4px double var(--ink);display:flex;justify-content:space-between;gap:10px;font-size:8.6px;letter-spacing:.08em;text-transform:uppercase}
+.wm{position:absolute;top:-25%;left:-25%;width:150%;height:150%;z-index:5;pointer-events:none;user-select:none;
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:70px 90px;transform:rotate(-28deg);
+  font-family:var(--display);font-weight:900;font-size:42px;letter-spacing:.12em;color:var(--red);opacity:.13}
+body:not(.locked) .wm{display:none}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.chip{transition:background .15s,border-color .15s}}
+
+@page{size:8.5in 11in;margin:0}
+@media print{
+  html,body{background:#fff!important}
+  .chrome{display:none!important}
+  .layout{display:block;max-width:none;margin:0;padding:0}
+  #stage{display:block}
+  .sheet-wrap{width:8.5in;height:11in;margin:0;box-shadow:none;overflow:hidden;page-break-after:always;break-after:page}
+  .sheet-wrap:last-child{page-break-after:auto;break-after:auto}
+  .sheet{transform:none!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<header class="hero chrome">
+  <p class="kicker">Personalized vintage front page</p>
+  <h1>What Happened on the Day I Was Born</h1>
+  <p class="sub">Type a name and a date. Get a front page worth framing.</p>
+  <p class="badges"><span>Framable 8.5x11 Keepsake</span><span>Instant Print-at-Home PDF</span><span class="price">Just $<b class="js-price">3.99</b></span></p>
+</header>
+
+<div class="banner chrome" role="status">Payment received. Thank you! Your clean, watermark-free copy is unlocked below.</div>
+
+<main class="layout">
+  <section class="panel chrome" aria-label="Create your newspaper">
+    <h2>Make the front page</h2>
+
+    <label id="occ-label">What's the occasion?</label>
+    <div class="chips" id="chips" role="group" aria-labelledby="occ-label"></div>
+    <p class="hint">Tap an occasion to see a sample, then type over it.</p>
+
+    <label for="f-name">Name on the headline</label>
+    <input type="text" id="f-name" maxlength="40" autocomplete="off" placeholder="Margaret Ellis">
+
+    <label for="f-dob">Date of birth</label>
+    <input type="date" id="f-dob" min="1900-01-01">
+
+    <label for="f-city">Birthplace / hometown <small>(optional)</small></label>
+    <input type="text" id="f-city" maxlength="40" autocomplete="off" placeholder="Savannah, Georgia">
+
+    <label for="f-note">Gift note <small>(optional)</small></label>
+    <textarea id="f-note" maxlength="220" placeholder="Happy 60th, Mom. The best news that day was you."></textarea>
+
+    <label class="check"><input type="checkbox" id="f-tint"> Aged-paper background (uncheck to save ink)</label>
+    <p class="err" id="f-err" role="alert"></p>
+
+    <div class="cta">
+      <div class="when-locked">
+        <a class="btn" id="buy" href="#" target="_top" rel="noopener">Remove watermark &amp; print &middot; $<span class="js-price">3.99</span></a>
+        <p class="hint" id="buy-hint">The preview is free. After checkout the watermark disappears and you can print or save a PDF right away.</p>
+      </div>
+      <div class="when-open">
+        <button class="btn alt" id="print" type="button">Print / Save as PDF</button>
+        <p class="hint">In the print window choose paper size Letter, margins None, and turn on "Background graphics". Pick "Save as PDF" to keep a copy.</p>
+      </div>
+      <p class="hint"><b>A gift they won't see coming:</b> milestone birthdays, anniversaries, family reunions, graduations and retirements. Fits any 8.5x11 frame.</p>
+    </div>
+
+    <div id="studio">
+      <h2 class="gap">Pro Studio</h2>
+      <label for="s-url">Payhip product URL</label>
+      <input type="url" id="s-url" placeholder="https://payhip.com/b/XXXXX">
+      <div class="row2">
+        <div><label for="s-mast">Masthead title</label><input type="text" id="s-mast" maxlength="34"></div>
+        <div><label for="s-price">Price</label><input type="text" id="s-price" inputmode="decimal" maxlength="7"></div>
+      </div>
+      <label for="s-head">Custom lead headline <small>(use {name}, {city}, {year}; blank = automatic)</small></label>
+      <input type="text" id="s-head" maxlength="60">
+      <label for="s-note">Default gift / tribute note</label>
+      <textarea id="s-note" maxlength="220"></textarea>
+      <label class="check"><input type="checkbox" id="s-unlock"> Unlock clean print on this browser (testing)</label>
+      <button class="btn small alt" id="s-save" type="button">Save studio settings</button>
+      <p class="ok" id="s-ok" role="status"></p>
+      <p class="hint">Studio settings save on this browser only. For customers, the Payhip link must also be set at the top of the script in index.html.</p>
+      <p class="hint">Sample link for pins and posts: add <b>?occasion=anniversary</b> to the page address (also birthday, reunion, graduation, newbaby, retirement).</p>
+
+      <h2 class="gap">Batch Print</h2>
+      <label for="b-text">One per line: Name | YYYY-MM-DD | City</label>
+      <textarea id="b-text" rows="6" placeholder="Margaret Ellis | 1966-07-04 | Savannah, Georgia&#10;Joe Walker | 1941-12-25 | Tulsa, Oklahoma"></textarea>
+      <button class="btn small alt" id="b-go" type="button">Generate batch sheets</button>
+      <button class="btn small" id="b-print" type="button" hidden>Print batch</button>
+      <button class="btn small ghost" id="b-exit" type="button" hidden>Back to single preview</button>
+      <p class="err" id="b-err" role="alert"></p>
+      <p class="ok" id="b-ok" role="status"></p>
+    </div>
+  </section>
+
+  <section class="preview" aria-label="Newspaper preview">
+    <p class="cap chrome" id="cap"></p>
+    <div id="stage"></div>
+  </section>
+</main>
+
+<p class="pagefoot chrome">Historical notes come from Wikipedia and are credited on every sheet.</p>
+
+<script>
+(function(){
+'use strict';
+var qs=new URLSearchParams(location.search);
+var PAID=qs.get('paid')==='1', STUDIO=qs.get('studio')==='1';
+var $=function(s){return document.querySelector(s)};
+/* ===== SHOP DEFAULTS: what every customer sees. Paste your Payhip link between the quotes. ===== */
+var PAYHIP_URL='';
+var PRICE='3.99';
+var MASTHEAD='The Birthday Gazette';
+/* ===== end of shop defaults ===== */
+var DEF={payhipUrl:PAYHIP_URL,price:PRICE,masthead:MASTHEAD,headline:'',note:'',unlock:false};
+function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return Object.assign({},d)}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var S=load('dayborn.settings',DEF);if(!S.payhipUrl)S.payhipUrl=DEF.payhipUrl;
+var F=load('dayborn.form',{name:'',dob:'',city:'',note:'',occ:'birthday',tint:true,sample:false});
+
+var OCC={
+  birthday:{label:'Milestone Birthday',edition:'Birthday Edition',head:'{name} Arrives!',
+    deck:'Family overjoyed as newest arrival greets the world on a {weekday}',
+    close:'Friends and family agree: of all the news printed that day, this was the headline that mattered most.',
+    note:'Happy birthday, Mom. The best news that day was you.',sample:['Margaret Ellis','1966-07-04','Savannah, Georgia']},
+  anniversary:{label:'Anniversary',edition:'Anniversary Edition',head:'{name} Say "I Do"',
+    deck:'A {weekday} to remember as two lives become one',
+    close:'Years later the verdict is unanimous: it remains the best decision either of them ever made.',
+    note:'Fifty years and still front-page news. Happy anniversary!',sample:['Tom & Maria Reyes','1976-06-12','San Antonio, Texas']},
+  reunion:{label:'Family Reunion',edition:'Family Reunion Edition',head:'{name}: Where It All Began',
+    deck:'One {weekday} arrival, and a whole family tree to follow',
+    close:'Generations later the family still gathers, and every one of them traces the story back to this day.',
+    note:'From all of us at the Walker family reunion, with love.',sample:['Grandpa Joe Walker','1941-12-25','Tulsa, Oklahoma']},
+  graduation:{label:'Graduation',edition:'Graduation Edition',head:'Future Graduate {name} Arrives',
+    deck:'Bright future forecast for {weekday} newcomer',
+    close:'The cap and gown would come later. The promise was plain to see from the very first day.',
+    note:'Congratulations, graduate. We knew it from day one.',sample:['Jordan Lee','2008-05-17','Sacramento, California']},
+  newbaby:{label:'New Baby',edition:'Welcome Edition',head:'Welcome to the World, {name}!',
+    deck:'Hearts stolen within minutes of {weekday} debut',
+    close:'Sleep is now scarce and joy is plentiful. The whole family reports being completely smitten.',
+    note:'Welcome, little one. You are so loved already.',sample:['Olivia Grace','2026-10-03','Portland, Oregon']},
+  retirement:{label:'Retirement',edition:'Retirement Edition',head:'{name} Reports for Day One',
+    deck:'A lifetime of good work begins on a {weekday}',
+    close:'Decades of hard work followed. Today the only item left on the schedule is a well-earned rest.',
+    note:'Happy retirement, Coach. You earned every minute of it.',sample:['Coach Dan Murphy','1961-03-09','Dayton, Ohio']}
+};
+if(!OCC[F.occ])F.occ='birthday';
+
+/* ---------- date facts ---------- */
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var SIGNS=['Capricorn','Aquarius','Pisces','Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius'];
+var SIGN_END=[19,18,20,19,20,20,22,22,22,22,21,21];
+var ANIMALS=['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+var STONES=['Garnet','Amethyst','Aquamarine','Diamond','Emerald','Pearl','Ruby','Peridot','Sapphire','Opal','Topaz','Turquoise'];
+var FLOWERS=['Carnation','Violet','Daffodil','Daisy','Lily of the Valley','Rose','Larkspur','Gladiolus','Aster','Marigold','Chrysanthemum','Narcissus'];
+var MOONS=['New Moon','Waxing Crescent Moon','First Quarter Moon','Waxing Gibbous Moon','Full Moon','Waning Gibbous Moon','Last Quarter Moon','Waning Crescent Moon'];
+var PRES=[['1897-03-04','William McKinley'],['1901-09-14','Theodore Roosevelt'],['1909-03-04','William Howard Taft'],['1913-03-04','Woodrow Wilson'],['1921-03-04','Warren G. Harding'],['1923-08-03','Calvin Coolidge'],['1929-03-04','Herbert Hoover'],['1933-03-04','Franklin D. Roosevelt'],['1945-04-12','Harry S. Truman'],['1953-01-20','Dwight D. Eisenhower'],['1961-01-20','John F. Kennedy'],['1963-11-22','Lyndon B. Johnson'],['1969-01-20','Richard Nixon'],['1974-08-09','Gerald Ford'],['1977-01-20','Jimmy Carter'],['1981-01-20','Ronald Reagan'],['1989-01-20','George H. W. Bush'],['1993-01-20','Bill Clinton'],['2001-01-20','George W. Bush'],['2009-01-20','Barack Obama'],['2017-01-20','Donald Trump'],['2021-01-20','Joe Biden'],['2025-01-20','Donald Trump']];
+var STAMP=[['1885-07-01',2],['1917-11-02',3],['1919-07-01',2],['1932-07-06',3],['1958-08-01',4],['1963-01-07',5],['1968-01-07',6],['1971-05-16',8],['1974-03-02',10],['1975-12-31',13],['1978-05-29',15],['1981-03-22',18],['1981-11-01',20],['1985-02-17',22],['1988-04-03',25],['1991-02-03',29],['1995-01-01',32],['1999-01-10',33],['2001-01-07',34],['2002-06-30',37],['2006-01-08',39],['2007-05-14',41],['2008-05-12',42],['2009-05-11',44],['2012-01-22',45],['2013-01-27',46],['2014-01-26',49],['2016-04-10',47],['2017-01-22',49],['2018-01-21',50],['2019-01-27',55],['2021-08-29',58],['2022-07-10',60],['2023-01-22',63],['2023-07-09',66],['2024-01-21',68],['2024-07-14',73],['2025-07-13',78]];
+function pad(n){return (n<10?'0':'')+n}
+function iso(y,m,d){return y+'-'+pad(m)+'-'+pad(d)}
+function lookup(tbl,key){var v=null;for(var i=0;i<tbl.length;i++){if(tbl[i][0]<=key)v=tbl[i][1];else break}return v}
+function ordinal(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function roman(n){var r='',t=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];t.forEach(function(p){while(n>=p[0]){r+=p[1];n-=p[0]}});return r}
+function longDate(ms){var d=new Date(ms);return MONTHS[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear()}
+function todayUTC(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
+function parseDate(str){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec((str||'').trim());if(!m)return null;
+  var y=+m[1],mo=+m[2],d=+m[3],t=Date.UTC(y,mo-1,d),dt=new Date(t);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;
+  if(y<1900||t>todayUTC())return null;
+  return {y:y,m:mo,d:d,t:t};
+}
+function generation(y){
+  if(y<=1927)return 'the Greatest Generation';if(y<=1945)return 'the Silent Generation';if(y<=1964)return 'the Baby Boom generation';
+  if(y<=1980)return 'Generation X';if(y<=1996)return 'the Millennial generation';if(y<=2012)return 'Generation Z';return 'Generation Alpha';
+}
+function season(m,d){var k=m*100+d;return k<320?'winter':k<621?'spring':k<922?'summer':k<1221?'autumn':'winter'}
+function moon(t){var syn=29.530588853,ref=Date.UTC(2000,0,6,18,14),a=(((t+432e5-ref)/864e5)%syn+syn)%syn;return MOONS[Math.floor(a/syn*8+.5)%8]}
+function factsFor(e){
+  var dt=new Date(e.t),key=iso(e.y,e.m,e.d),f={};
+  f.weekday=DAYS[dt.getUTCDay()];
+  f.doy=Math.round((e.t-Date.UTC(e.y,0,1))/864e5)+1;
+  f.diy=((e.y%4===0&&e.y%100!==0)||e.y%400===0)?366:365;
+  f.sign=e.d<=SIGN_END[e.m-1]?SIGNS[e.m-1]:SIGNS[e.m%12];
+  f.animal=(e.m>2||(e.m===2&&e.d>20))?ANIMALS[((e.y-4)%12+12)%12]:'';
+  f.stone=STONES[e.m-1];f.flower=FLOWERS[e.m-1];
+  f.moon=moon(e.t);f.season=season(e.m,e.d);
+  f.pres=lookup(PRES,key);f.stamp=lookup(STAMP,key);
+  f.gen=generation(e.y);
+  f.days=Math.round((todayUTC()-e.t)/864e5);
+  f.d10k=longDate(e.t+9999*864e5);
+  f.long=longDate(e.t);
+  return f;
+}
+
+/* ---------- "on this day" history (Wikipedia) ---------- */
+var otd={};
+function history(m,d){
+  var k=pad(m)+'/'+pad(d);
+  if(otd[k])return otd[k];
+  return otd[k]=(async function(){
+    try{var c=sessionStorage.getItem('otd:'+k);if(c)return JSON.parse(c)}catch(e){}
+    var bases=['https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/','https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/all/'];
+    for(var i=0;i<bases.length;i++){
+      try{
+        var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},8000);
+        var r=await fetch(bases[i]+k,{signal:ctl.signal});clearTimeout(tm);
+        if(!r.ok)continue;
+        var j=await r.json(),seen={},ev=[];
+        (j.selected||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:1})}});
+        (j.events||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:0})}});
+        var bi=(j.births||[]).filter(function(x){return x&&x.text&&x.year>0}).map(function(x){return {y:x.year,t:x.text}});
+        var out={ev:ev,bi:bi};
+        try{sessionStorage.setItem('otd:'+k,JSON.stringify(out))}catch(e){}
+        return out;
+      }catch(e){}
+    }
+    return null;
+  })();
+}
+function pick(list,year,n){
+  var same=list.filter(function(x){return x.y===year});
+  var rest=list.filter(function(x){return x.y!==year}).sort(function(a,b){return ((b.s||0)-(a.s||0))||(Math.abs(a.y-year)-Math.abs(b.y-year))});
+  return same.concat(rest).slice(0,n).sort(function(a,b){return a.y-b.y});
+}
+function clip(s,n){s=String(s).replace(/\s+/g,' ').trim();if(s.length<=n)return s;var c=s.slice(0,n);return c.slice(0,Math.max(c.lastIndexOf(' '),n-25)).replace(/[,;:. ]+$/,'')+'...'}
+
+/* ---------- build one sheet ---------- */
+function h(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function fill(tpl,e,f){return tpl.replace(/\{name\}/gi,e.name).replace(/\{city\}/gi,e.city||'').replace(/\{year\}/gi,e.y).replace(/\{weekday\}/gi,f.weekday)}
+function cents(n){return n===1?'1 cent':n+' cents'}
+function buildSheet(e,watermark){
+  var f=factsFor(e),o=OCC[e.occ]||OCC.birthday;
+  var wrap=h('div','sheet-wrap'),sheet=h('article','sheet'),paper=h('div','paper');
+  if(watermark){var wm=h('div','wm');wm.setAttribute('aria-hidden','true');for(var i=0;i<54;i++)wm.appendChild(h('span','','PREVIEW'));sheet.appendChild(wm)}
+
+  var mast=h('header','mast'),e1=h('div','ear'),e2=h('div','ear');
+  e1.append('Vol. '+roman(e.y),h('br'),'No. '+f.doy);
+  e2.append('Keepsake',h('br'),'Edition');
+  mast.append(e1,h('h1','np-title',S.masthead||DEF.masthead),e2);
+
+  var dl=h('div','dateline');
+  dl.append(h('span','',e.city||'Special Edition'),h('span','',f.weekday+', '+f.long),h('span','',o.edition));
+
+  var lead=h('h2','lead',fill((S.headline||'').trim()||o.head,e,f));
+  var deck=h('p','deck',fill(o.deck,e,f));
+
+  var cols=h('div','cols'),story=h('section','story'),side=h('aside','side'),body=h('div','body');
+  var where=e.city?' in '+e.city:'';
+  var p1=(e.city?e.city.toUpperCase()+' — ':'')+'On '+f.weekday+', '+f.long+', '+
+    (e.occ==='anniversary'? e.name+' began their story together'+where+', and by every reliable account nothing has been quite the same since.'
+      : 'the world grew richer by exactly one. '+e.name+' arrived'+where+', and by every reliable account nothing has been quite the same since.');
+  var p2='The big day was the '+ordinal(f.doy)+' day of '+e.y+', a '+f.season+' '+f.weekday+' beneath a '+f.moon.toLowerCase()+'.'+
+    (f.pres?' '+f.pres+' was in the White House':'')+(f.pres&&f.stamp?' and a first-class stamp cost '+cents(f.stamp)+'.':f.pres?'.':'');
+  var p3='Stargazers will note the sign of '+f.sign+(f.animal?' in the Year of the '+f.animal:'')+'. Tradition assigns the '+f.stone.toLowerCase()+
+    ' as the stone of the month and the '+f.flower.toLowerCase()+' as its flower. Those who arrived this year belong to '+f.gen+'.';
+  [p1,p2,p3,o.close].forEach(function(t){body.appendChild(h('p','',t))});
+  story.appendChild(body);
+  if(e.note){var nb=h('div','note');nb.append(h('h3','','Special Dedication'),h('p','',e.note));story.appendChild(nb)}
+
+  var rows=[['Day of the week',f.weekday],['Day of the year',f.doy+' of '+f.diy],['Star sign',f.sign]];
+  if(f.animal)rows.push(['Chinese year',f.animal]);
+  rows.push(['Birthstone',f.stone],['Birth flower',f.flower],['Moon',f.moon.replace(' Moon','')||f.moon],['Season',f.season.charAt(0).toUpperCase()+f.season.slice(1)]);
+  if(f.pres)rows.push(['U.S. President',f.pres]);
+  if(f.stamp)rows.push(['U.S. stamp',cents(f.stamp)]);
+  rows.push(['Days since',f.days.toLocaleString('en-US')],['Day 10,000',f.d10k]);
+  var tb=h('table','glance'),tbody=h('tbody');
+  rows.forEach(function(r){var tr=h('tr');var th=h('th','',r[0]);th.scope='row';tr.append(th,h('td','',r[1]));tbody.appendChild(tr)});
+  tb.appendChild(tbody);
+  side.append(h('h3','sec','The Day at a Glance'),tb);
+
+  cols.append(story,side);
+  var foot=h('footer','foot');
+  foot.append(h('span','','Printed '+longDate(todayUTC())),h('span','','Historical notes adapted from Wikipedia, CC BY-SA 4.0'));
+  paper.append(mast,dl,lead,deck,cols,foot);
+  sheet.appendChild(paper);wrap.appendChild(sheet);
+  wrap._e=e;
+  return wrap;
+}
+function addHistory(wrap,data){
+  var e=wrap._e,story=wrap.querySelector('.story'),side=wrap.querySelector('.side');
+  if(!story||!side)return;
+  var ev=data?pick(data.ev,e.y,10):[],bi=data?pick(data.bi,e.y,20):[];
+  if(ev.length){
+    var hs=h('div','hist'),ul=h('ul');
+    ev.forEach(function(x){var li=h('li');if(x.y===e.y)li.appendChild(h('span','star','★ That very day'));li.append(h('b','',x.y+' '),clip(x.t,190));ul.appendChild(li)});
+    hs.append(h('h3','sec',MONTHS[e.m-1]+' '+e.d+' in History'),ul);side.appendChild(hs);
+  }else{
+    side.appendChild(h('p','filler','Every day makes history. This one made '+e.name+'.'));
+  }
+  if(bi.length){
+    var bs=h('div','births'),ul2=h('ul');
+    bi.forEach(function(x){var li=h('li');li.append(h('b','',x.y+' '),clip(x.t,95));ul2.appendChild(li)});
+    bs.append(h('h3','sec','Also Born on '+MONTHS[e.m-1]+' '+e.d),ul2);story.appendChild(bs);
+  }
+  fit(wrap);
+}
+function fitText(el,min){
+  el.style.fontSize='';el.style.whiteSpace='';
+  var fs=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth>el.clientWidth&&fs>min){fs-=1;el.style.fontSize=fs+'px'}
+  if(el.scrollWidth>el.clientWidth)el.style.whiteSpace='normal';
+}
+function over(b){return b.scrollHeight>b.clientHeight+1}
+function trim(box,sel){var g=40;while(over(box)&&g--){var li=box.querySelectorAll(sel);if(!li.length)break;li[li.length-1].remove()}}
+function fit(wrap){
+  fitText(wrap.querySelector('.np-title'),30);
+  fitText(wrap.querySelector('.lead'),34);
+  var side=wrap.querySelector('.side'),story=wrap.querySelector('.story');
+  trim(side,'.hist li');
+  var hs=side.querySelector('.hist');if(hs&&!hs.querySelector('li'))hs.remove();
+  trim(story,'.births li');
+  var bs=story.querySelector('.births');if(bs&&!bs.querySelector('li'))bs.remove();
+  if(over(story))story.classList.add('tight');
+}
+
+/* ---------- rendering ---------- */
+var stage=$('#stage'),token=0,batch=null;
+function unlocked(){return PAID||!!S.unlock||!!batch}
+function currentEntry(){
+  var d=parseDate(F.dob),name=(F.name||'').trim();
+  if(!d||!name)return null;
+  return {name:name,city:(F.city||'').trim(),note:(F.note||'').trim()||(S.note||'').trim(),occ:F.occ,y:d.y,m:d.m,d:d.d,t:d.t};
+}
+function sampleEntry(){
+  var o=OCC[F.occ],d=parseDate(o.sample[1]);
+  return {name:o.sample[0],city:o.sample[2],note:o.note,occ:F.occ,y:d.y,m:d.m,d:d.d,t:d.t};
+}
+function scale(){stage.style.setProperty('--s',Math.min(1,stage.clientWidth/816).toFixed(4))}
+function render(){
+  var my=++token,list,cap;
+  if(batch){list=batch;cap='Batch run: '+batch.length+' sheet'+(batch.length===1?'':'s')}
+  else{var e=currentEntry();if(e){list=[e];cap=unlocked()?'Your front page':'Free preview'}else{list=[sampleEntry()];cap='Sample preview. Add a name and date to make it yours.'}}
+  document.body.classList.toggle('locked',!unlocked());
+  $('#cap').textContent=cap;
+  stage.classList.toggle('notint',!F.tint);
+  stage.textContent='';
+  scale();
+  list.forEach(function(e){
+    var w=buildSheet(e,!batch);stage.appendChild(w);fit(w);
+    history(e.m,e.d).then(function(data){if(my===token)addHistory(w,data)});
+  });
+}
+var timer;function later(){clearTimeout(timer);timer=setTimeout(render,220)}
+
+/* ---------- customer form ---------- */
+var chips=$('#chips');
+Object.keys(OCC).forEach(function(k){
+  var b=h('button','chip',OCC[k].label);b.type='button';b.dataset.k=k;
+  b.addEventListener('click',function(){setOccasion(k,true)});chips.appendChild(b);
+});
+function syncChips(){chips.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===F.occ?'true':'false')})}
+function setOccasion(k,fillSample){
+  F.occ=k;
+  if(fillSample&&(F.sample||(!F.name&&!F.dob))){var o=OCC[k];F.name=o.sample[0];F.dob=o.sample[1];F.city=o.sample[2];F.note=o.note;F.sample=true;toForm()}
+  syncChips();save('dayborn.form',F);render();
+}
+function toForm(){$('#f-name').value=F.name;$('#f-dob').value=F.dob;$('#f-city').value=F.city;$('#f-note').value=F.note;$('#f-tint').checked=!!F.tint}
+function fromForm(){
+  F.name=$('#f-name').value;F.dob=$('#f-dob').value;F.city=$('#f-city').value;F.note=$('#f-note').value;F.tint=$('#f-tint').checked;F.sample=false;
+  $('#f-err').textContent=(F.dob&&!parseDate(F.dob))?'Please pick a date from 1900 up to today.':'';
+  save('dayborn.form',F);later();
+}
+['#f-name','#f-dob','#f-city','#f-note'].forEach(function(s){$(s).addEventListener('input',fromForm)});
+$('#f-tint').addEventListener('change',function(){F.tint=this.checked;save('dayborn.form',F);render()});
+$('#f-dob').max=iso(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
+$('#print').addEventListener('click',function(){window.print()});
+
+/* ---------- checkout ---------- */
+function priceText(){var n=parseFloat(S.price);return isFinite(n)&&n>0?n.toFixed(2):DEF.price}
+function syncCheckout(){
+  document.querySelectorAll('.js-price').forEach(function(n){n.textContent=priceText()});
+  var ok=/^https:\/\/\S+$/i.test((S.payhipUrl||'').trim()),buy=$('#buy');
+  buy.href=ok?S.payhipUrl.trim():'#';
+  buy.dataset.ready=ok?'1':'';
+}
+$('#buy').addEventListener('click',function(ev){
+  if(!this.dataset.ready){ev.preventDefault();$('#buy-hint').textContent='Checkout is not connected yet. Please check back soon.'}
+});
+
+/* ---------- pro studio + batch ---------- */
+if(STUDIO){
+  document.body.classList.add('studio');
+  $('#s-url').value=S.payhipUrl;$('#s-price').value=S.price;$('#s-mast').value=S.masthead;$('#s-head').value=S.headline;$('#s-note').value=S.note;$('#s-unlock').checked=!!S.unlock;
+  $('#s-save').addEventListener('click',function(){
+    S.payhipUrl=$('#s-url').value.trim();S.price=$('#s-price').value.trim().replace(/^\$/,'')||DEF.price;S.masthead=$('#s-mast').value.trim()||DEF.masthead;
+    S.headline=$('#s-head').value.trim();S.note=$('#s-note').value.trim();S.unlock=$('#s-unlock').checked;
+    var ok=save('dayborn.settings',S);
+    $('#s-ok').textContent=ok?'Saved on this browser.':'Could not save. This browser is blocking storage.';
+    syncCheckout();render();
+  });
+  $('#b-go').addEventListener('click',function(){
+    var errs=[],list=[];
+    $('#b-text').value.split(/\r?\n/).forEach(function(line,i){
+      if(!line.trim())return;
+      var p=line.split('|').map(function(x){return x.trim()}),d=parseDate(p[1]);
+      if(!p[0]||!d){errs.push('Line '+(i+1)+': needs Name | YYYY-MM-DD (1900 to today)');return}
+      list.push({name:p[0].slice(0,40),city:(p[2]||'').slice(0,40),note:(S.note||'').trim(),occ:F.occ,y:d.y,m:d.m,d:d.d,t:d.t});
+    });
+    if(list.length>150){errs.push('Only the first 150 lines were used.');list=list.slice(0,150)}
+    $('#b-err').textContent=errs.join('\n');
+    if(!list.length){$('#b-ok').textContent='';return}
+    batch=list;$('#b-ok').textContent=list.length+' sheet'+(list.length===1?'':'s')+' ready, one per page.';
+    $('#b-print').hidden=false;$('#b-exit').hidden=false;render();
+  });
+  $('#b-print').addEventListener('click',function(){window.print()});
+  $('#b-exit').addEventListener('click',function(){batch=null;this.hidden=true;$('#b-print').hidden=true;$('#b-ok').textContent='';$('#b-err').textContent='';render()});
+}
+
+/* ---------- start ---------- */
+if(PAID)document.body.classList.add('paid');
+var qo=qs.get('occasion');
+if(qo&&OCC[qo]){F.occ=qo;if(!PAID){var so=OCC[qo];F.name=so.sample[0];F.dob=so.sample[1];F.city=so.sample[2];F.note=so.note;F.sample=true}}
+toForm();syncChips();syncCheckout();render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(scale,80)});
+window.addEventListener('beforeprint',function(){document.querySelectorAll('.sheet-wrap').forEach(fit)});
+})();
+</script>
+</body>
+</html>
