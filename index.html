@@ -326,9 +326,9 @@ function history(m,d){
 function pick(list,year,n){
   var same=list.filter(function(x){return x.y===year});
   var rest=list.filter(function(x){return x.y!==year}).sort(function(a,b){return ((b.s||0)-(a.s||0))||(Math.abs(a.y-year)-Math.abs(b.y-year))});
-  return same.concat(rest).slice(0,n).sort(function(a,b){return a.y-b.y});
+  return same.concat(rest).slice(0,n).map(function(x,i){return {y:x.y,t:x.t,r:i}}).sort(function(a,b){return a.y-b.y});
 }
-function clip(s,n){s=String(s).replace(/\s+/g,' ').trim();if(s.length<=n)return s;var c=s.slice(0,n);return c.slice(0,Math.max(c.lastIndexOf(' '),n-25)).replace(/[,;:. ]+$/,'')+'...'}
+function clip(s,n){s=String(s).replace(/\s*\([^)]*pictured[^)]*\)/gi,'').replace(/\s+/g,' ').trim();if(s.length<=n)return s;var c=s.slice(0,n);return c.slice(0,Math.max(c.lastIndexOf(' '),n-25)).replace(/[,;:. ]+$/,'')+'...'}
 
 /* ---------- build one sheet ---------- */
 function h(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
@@ -388,14 +388,14 @@ function addHistory(wrap,data){
   var ev=data?pick(data.ev,e.y,10):[],bi=data?pick(data.bi,e.y,20):[];
   if(ev.length){
     var hs=h('div','hist'),ul=h('ul');
-    ev.forEach(function(x){var li=h('li');if(x.y===e.y)li.appendChild(h('span','star','★ That very day'));li.append(h('b','',x.y+' '),clip(x.t,190));ul.appendChild(li)});
+    ev.forEach(function(x){var li=h('li');li.dataset.r=x.r;if(x.y===e.y)li.appendChild(h('span','star','★ That very day'));li.append(h('b','',x.y+' '),clip(x.t,190));ul.appendChild(li)});
     hs.append(h('h3','sec',MONTHS[e.m-1]+' '+e.d+' in History'),ul);side.appendChild(hs);
   }else{
     side.appendChild(h('p','filler','Every day makes history. This one made '+e.name+'.'));
   }
   if(bi.length){
     var bs=h('div','births'),ul2=h('ul');
-    bi.forEach(function(x){var li=h('li');li.append(h('b','',x.y+' '),clip(x.t,95));ul2.appendChild(li)});
+    bi.forEach(function(x){var li=h('li');li.dataset.r=x.r;li.append(h('b','',x.y+' '),clip(x.t,95));ul2.appendChild(li)});
     bs.append(h('h3','sec','Also Born on '+MONTHS[e.m-1]+' '+e.d),ul2);story.appendChild(bs);
   }
   fit(wrap);
@@ -407,7 +407,7 @@ function fitText(el,min){
   if(el.scrollWidth>el.clientWidth)el.style.whiteSpace='normal';
 }
 function over(b){return b.scrollHeight>b.clientHeight+1}
-function trim(box,sel){var g=40;while(over(box)&&g--){var li=box.querySelectorAll(sel);if(!li.length)break;li[li.length-1].remove()}}
+function trim(box,sel){var g=40;while(over(box)&&g--){var li=[].slice.call(box.querySelectorAll(sel));if(!li.length)break;li.sort(function(a,b){return (+b.dataset.r||0)-(+a.dataset.r||0)})[0].remove()}}
 function fit(wrap){
   fitText(wrap.querySelector('.np-title'),30);
   fitText(wrap.querySelector('.lead'),34);
