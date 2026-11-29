@@ -88,7 +88,19 @@ body.studio #studio{display:block}
 .note h3{font-family:var(--display);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 5px}
 .note p{font-style:italic;font-size:15px;line-height:1.4;margin:0;overflow-wrap:anywhere}
 .births ul,.hist ul{list-style:none;margin:0;padding:0}
-.births ul{columns:2;column-gap:18px}
+.story{display:flex;flex-direction:column}
+.body,.note{flex:none}
+.lower{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:16px;margin-top:2px}
+.lower.solo{grid-template-columns:minmax(0,1fr)}
+.lower>div{min-height:0;overflow:hidden}
+.lower .extra{border-left:1px solid var(--ink);padding-left:14px}
+.lower.solo .extra{border-left:0;padding-left:0}
+.holi ul{list-style:none;margin:0;padding:0}
+.holi li{font-size:12px;line-height:1.36;margin:0 0 5px}
+.nums{width:100%;border-collapse:collapse;margin:0 0 10px}
+.nums th,.nums td{font-size:11.3px;padding:3.5px 0;border-bottom:1px dotted rgba(27,23,19,.55);vertical-align:top}
+.nums th{text-align:left;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:9.6px;padding-right:8px}
+.nums td{text-align:right;font-weight:700;white-space:nowrap}
 .births li,.hist li{font-size:12px;line-height:1.36;margin:0 0 6px;break-inside:avoid}
 .births b,.hist b{font-family:var(--display)}
 .hist .star{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
@@ -304,7 +316,7 @@ function history(m,d){
   var k=pad(m)+'/'+pad(d);
   if(otd[k])return otd[k];
   return otd[k]=(async function(){
-    try{var c=sessionStorage.getItem('otd2:'+k);if(c)return JSON.parse(c)}catch(e){}
+    try{var c=sessionStorage.getItem('otd3:'+k);if(c)return JSON.parse(c)}catch(e){}
     var bases=['https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/','https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/all/'];
     for(var i=0;i<bases.length;i++){
       try{
@@ -315,8 +327,9 @@ function history(m,d){
         (j.selected||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]&&light(x.text)){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:1})}});
         (j.events||[]).forEach(function(x){if(x&&x.text&&x.year>0&&!seen[x.text]&&light(x.text)){seen[x.text]=1;ev.push({y:x.year,t:x.text,s:0})}});
         var bi=(j.births||[]).filter(function(x){return x&&x.text&&x.year>0&&light(x.text)}).map(function(x){return {y:x.year,t:x.text}});
-        var out={ev:ev,bi:bi};
-        try{sessionStorage.setItem('otd2:'+k,JSON.stringify(out))}catch(e){}
+        var ho=(j.holidays||[]).filter(function(x){return x&&x.text&&light(x.text)}).map(function(x){return x.text});
+        var out={ev:ev,bi:bi,ho:ho};
+        try{sessionStorage.setItem('otd3:'+k,JSON.stringify(out))}catch(e){}
         return out;
       }catch(e){}
     }
@@ -362,13 +375,26 @@ function buildSheet(e,watermark){
   [p1,p2,p3,o.close].forEach(function(t){body.appendChild(h('p','',t))});
   story.appendChild(body);
   if(e.note){var nb=h('div','note');nb.append(h('h3','','Special Dedication'),h('p','',e.note));story.appendChild(nb)}
+  var ann=e.occ==='anniversary',word=ann?'anniversary':'birthday',DAY=864e5;
+  function nth(n){var t=Date.UTC(e.y+n,e.m-1,e.d);return DAYS[new Date(t).getUTCDay()]+', '+(e.y+n)}
+  var nowY=new Date().getFullYear(),again='';
+  for(var yy=nowY+1;yy<nowY+15;yy++){if(new Date(Date.UTC(yy,e.m-1,e.d)).getUTCDay()===new Date(e.t).getUTCDay()){again=String(yy);break}}
+  var nums=[['Day 1,000',longDate(e.t+999*DAY)],['Day 10,000',f.d10k],['Day 20,000',longDate(e.t+19999*DAY)],
+    ['One billion seconds',longDate(e.t+1e12)],['18th '+word,nth(18)],['21st '+word,nth(21)],['50th '+word,nth(50)],['100th '+word,nth(100)],
+    ['Days since',f.days.toLocaleString('en-US')],['Full moons since','About '+Math.round(f.days/29.530588853).toLocaleString('en-US')]];
+  if(again)nums.push(['Next '+f.weekday+' '+word,again]);
+  var nt=h('table','nums'),nb2=h('tbody');
+  nums.forEach(function(r,i){var tr=h('tr');tr.dataset.r=i;var th=h('th','',r[0]);th.scope='row';tr.append(th,h('td','',r[1]));nb2.appendChild(tr)});
+  nt.appendChild(nb2);
+  var lower=h('div','lower solo'),extra=h('div','extra');
+  extra.append(h('h3','sec',ann?'The Years in Numbers':'A Life in Numbers'),nt);
+  lower.appendChild(extra);story.appendChild(lower);
 
   var rows=[['Day of the week',f.weekday],['Day of the year',f.doy+' of '+f.diy],['Star sign',f.sign]];
   if(f.animal)rows.push(['Chinese year',f.animal]);
   rows.push(['Birthstone',f.stone],['Birth flower',f.flower],['Moon',f.moon.replace(' Moon','')||f.moon],['Season',f.season.charAt(0).toUpperCase()+f.season.slice(1)]);
   if(f.pres)rows.push(['U.S. President',f.pres]);
   if(f.stamp)rows.push(['U.S. stamp',cents(f.stamp)]);
-  rows.push(['Days since',f.days.toLocaleString('en-US')],['Day 10,000',f.d10k]);
   var tb=h('table','glance'),tbody=h('tbody');
   rows.forEach(function(r){var tr=h('tr');var th=h('th','',r[0]);th.scope='row';tr.append(th,h('td','',r[1]));tbody.appendChild(tr)});
   tb.appendChild(tbody);
@@ -396,7 +422,14 @@ function addHistory(wrap,data){
   if(bi.length){
     var bs=h('div','births'),ul2=h('ul');
     bi.forEach(function(x){var li=h('li');li.dataset.r=x.r;li.append(h('b','',x.y+' '),clip(x.t,95));ul2.appendChild(li)});
-    bs.append(h('h3','sec','Also Born on '+MONTHS[e.m-1]+' '+e.d),ul2);story.appendChild(bs);
+    bs.append(h('h3','sec','Also Born on '+MONTHS[e.m-1]+' '+e.d),ul2);
+    var lower=story.querySelector('.lower');lower.classList.remove('solo');lower.insertBefore(bs,lower.firstChild);
+  }
+  var ho=data&&data.ho?data.ho.slice(0,8):[];
+  if(ho.length){
+    var hd=h('div','holi'),ul3=h('ul');
+    ho.forEach(function(t,i){var li=h('li','',clip(t,80));li.dataset.r=i;ul3.appendChild(li)});
+    hd.append(h('h3','sec','Celebrated This Day'),ul3);story.querySelector('.extra').appendChild(hd);
   }
   fit(wrap);
 }
@@ -414,9 +447,12 @@ function fit(wrap){
   var side=wrap.querySelector('.side'),story=wrap.querySelector('.story');
   trim(side,'.hist li');
   var hs=side.querySelector('.hist');if(hs&&!hs.querySelector('li'))hs.remove();
-  trim(story,'.births li');
-  var bs=story.querySelector('.births');if(bs&&!bs.querySelector('li'))bs.remove();
-  if(over(story))story.classList.add('tight');
+  var lower=story.querySelector('.lower'),extra=story.querySelector('.extra'),bs=story.querySelector('.births');
+  if(lower.clientHeight<170)story.classList.add('tight');
+  if(bs){trim(bs,'.births li');if(!bs.querySelector('li')){bs.remove();lower.classList.add('solo')}}
+  trim(extra,'.holi li');
+  var hd=extra.querySelector('.holi');if(hd&&!hd.querySelector('li'))hd.remove();
+  trim(extra,'.nums tr');
 }
 
 /* ---------- rendering ---------- */
