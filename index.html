@@ -55,6 +55,12 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 .err{color:var(--red-dark);font-weight:700;font-size:14px;margin:8px 0 0;white-space:pre-line}
 .ok{color:#2c6a1b;font-weight:700;font-size:14px;margin:8px 0 0}
 body.locked .when-open, body:not(.locked) .when-locked{display:none}
+.when-trial{display:none}
+body.trial .when-trial{display:block}
+body.trial .when-open,body.trial:not(.trial-used) .when-locked{display:none}
+body.trial.trial-used .when-locked{display:block;margin-top:12px}
+body.trial.trial-used #trial-print{display:none}
+body.trial .banner{display:block}
 #studio{display:none}
 body.studio #studio{display:block}
 .cap{margin:0 0 10px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#d9b98a;text-align:center}
@@ -171,6 +177,10 @@ body:not(.locked) .wm{display:none}
         <a class="btn" id="buy" href="#" target="_top" rel="noopener">Remove watermark &amp; print &middot; $<span class="js-price">3.99</span></a>
         <p class="hint" id="buy-hint">The preview is free. After checkout the watermark disappears and you can print or save a PDF right away.</p>
       </div>
+      <div class="when-trial">
+        <button class="btn alt" id="trial-print" type="button">Print my one free copy</button>
+        <p class="hint" id="trial-hint" role="status">This link is good for one clean copy with no watermark. Check the name and date first. Once it prints, the link is used up.</p>
+      </div>
       <div class="when-open">
         <button class="btn alt" id="print" type="button">Print / Save as PDF</button>
         <p class="hint">In the print window choose paper size Letter, margins None, and turn on "Background graphics". Pick "Save as PDF" to keep a copy.</p>
@@ -220,6 +230,8 @@ body:not(.locked) .wm{display:none}
 'use strict';
 var qs=new URLSearchParams(location.search);
 var PAID=qs.get('paid')==='1', STUDIO=qs.get('studio')==='1';
+var TRIAL=(qs.get('trial')||'').trim().toLowerCase(), trialOpen=false;
+var TRIAL_API='https://trafficlift-pro.onrender.com/api/v1/newspaper-trials/redeem';
 var $=function(s){return document.querySelector(s)};
 /* ===== SHOP DEFAULTS: what every customer sees. Paste your Payhip link between the quotes. ===== */
 var PAYHIP_URL='https://payhip.com/b/Dze5l';
@@ -457,7 +469,7 @@ function fit(wrap){
 
 /* ---------- rendering ---------- */
 var stage=$('#stage'),token=0,batch=null;
-function unlocked(){return PAID||!!S.unlock||!!batch}
+function unlocked(){return PAID||!!S.unlock||!!batch||trialOpen}
 function currentEntry(){
   var d=parseDate(F.dob),name=(F.name||'').trim();
   if(!d||!name)return null;
@@ -518,6 +530,39 @@ function syncCheckout(){
 $('#buy').addEventListener('click',function(ev){
   if(!this.dataset.ready){ev.preventDefault();$('#buy-hint').textContent='Checkout is not connected yet. Please check back soon.'}
 });
+
+/* ---------- one-use free trial links ---------- */
+function deviceId(){
+  var id='';try{id=localStorage.getItem('dayborn.device')||''}catch(e){}
+  if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,12);try{localStorage.setItem('dayborn.device',id)}catch(e){}}
+  return id;
+}
+if(TRIAL&&!PAID){
+  document.body.classList.add('trial');
+  $('.banner').textContent='You have been given one free copy. Fill in the name and date, then press "Print my one free copy".';
+  var trialDevice=deviceId();
+  $('#trial-print').addEventListener('click',function(){
+    var btn=this,hint=$('#trial-hint');
+    if(!currentEntry()){hint.textContent='Add a name and a date of birth first.';return}
+    btn.disabled=true;hint.textContent='Checking your free copy...';
+    fetch(TRIAL_API,{method:'POST',body:JSON.stringify({code:TRIAL,device:trialDevice})})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        if(d&&d.ok){trialOpen=true;render();hint.textContent='Opening the print window...';setTimeout(function(){window.print()},900)}
+        else{
+          document.body.classList.add('trial-used');
+          hint.textContent=d&&d.reason==='unknown'?'This free trial link is not valid.':'This free trial link has already been used. You can still get a clean copy below.';
+        }
+      })
+      .catch(function(){hint.textContent='Could not reach the free trial service. Check your internet connection and try again.'})
+      .then(function(){btn.disabled=false});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!trialOpen)return;
+    trialOpen=false;render();
+    $('#trial-hint').textContent='Your free copy has been used. If it did not print, press the button again within 30 minutes on this same device.';
+  });
+}
 
 /* ---------- pro studio + batch ---------- */
 if(STUDIO){
