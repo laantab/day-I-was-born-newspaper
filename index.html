@@ -425,7 +425,7 @@ function addHistory(wrap,data){
     bs.append(h('h3','sec','Also Born on '+MONTHS[e.m-1]+' '+e.d),ul2);
     var lower=story.querySelector('.lower');lower.classList.remove('solo');lower.insertBefore(bs,lower.firstChild);
   }
-  var ho=data&&data.ho?data.ho.slice().sort(function(a,b){return (/feast day/i.test(a)?1:0)-(/feast day/i.test(b)?1:0)}).slice(0,8):[];
+  var ho=data&&data.ho?data.ho.slice().sort(function(a,b){function k(t){return /United States/i.test(t)?0:/feast day/i.test(t)?2:1}return k(a)-k(b)}).slice(0,8):[];
   if(ho.length){
     var hd=h('div','holi'),ul3=h('ul');
     ho.forEach(function(t,i){var li=h('li','',clip(t,80));li.dataset.r=i;ul3.appendChild(li)});
