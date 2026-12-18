@@ -96,6 +96,16 @@ body.studio #studio{display:block}
 .births ul,.hist ul{list-style:none;margin:0;padding:0}
 .story{display:flex;flex-direction:column}
 .body,.note{flex:none}
+.photo{flex:none;margin:0 0 9px}
+.photo img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 30%;filter:grayscale(1) sepia(.22) contrast(1.08);border:1px solid var(--ink)}
+.photo figcaption{font-size:11.5px;font-style:italic;text-align:center;padding:4px 4px 5px;border-bottom:1px solid rgba(27,23,19,.45);overflow-wrap:anywhere}
+.story.has-photo .body p{font-size:13.2px;line-height:1.4}
+.story.has-photo.tight .body p{font-size:11.8px;line-height:1.34}
+#photo-tools{display:flex;gap:10px;align-items:center;margin-top:8px}
+#photo-tools[hidden]{display:none}
+#photo-thumb{width:64px;height:64px;object-fit:cover;border:1px solid #b7a98c;filter:grayscale(1)}
+#photo-tools .btn{width:auto;margin:0;padding:7px 12px}
+input[type=file]{font:inherit;font-size:15px;max-width:100%}
 .lower{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:16px;margin-top:2px}
 .lower.solo{grid-template-columns:minmax(0,1fr)}
 .lower>div{min-height:0;overflow:hidden}
@@ -160,11 +170,21 @@ body:not(.locked) .wm{display:none}
     <label for="f-name">Name on the headline</label>
     <input type="text" id="f-name" maxlength="40" autocomplete="off" placeholder="Margaret Ellis">
 
-    <label for="f-dob">Date of birth</label>
+    <label for="f-dob" id="dob-label">Date of birth</label>
     <input type="date" id="f-dob" min="1900-01-01">
 
-    <label for="f-city">Birthplace / hometown <small>(optional)</small></label>
+    <label for="f-city"><span id="city-label">Birthplace / hometown</span> <small>(optional)</small></label>
     <input type="text" id="f-city" maxlength="40" autocomplete="off" placeholder="Savannah, Georgia">
+
+    <label for="f-photo">Front-page photo <small>(optional)</small></label>
+    <input type="file" id="f-photo" accept="image/*">
+    <p class="hint">Prints in vintage black and white as the front-page picture.</p>
+    <div id="photo-tools" hidden>
+      <img id="photo-thumb" alt="Your front-page photo">
+      <button class="btn small ghost" id="photo-clear" type="button">Remove photo</button>
+    </div>
+    <label for="f-cap">Photo caption <small>(optional)</small></label>
+    <input type="text" id="f-cap" maxlength="80" autocomplete="off" placeholder="Where it all began.">
 
     <label for="f-note">Gift note <small>(optional)</small></label>
     <textarea id="f-note" maxlength="220" placeholder="Happy 60th, Mom. The best news that day was you."></textarea>
@@ -185,7 +205,7 @@ body:not(.locked) .wm{display:none}
         <button class="btn alt" id="print" type="button">Print / Save as PDF</button>
         <p class="hint">In the print window choose paper size Letter, margins None, and turn on "Background graphics". Pick "Save as PDF" to keep a copy.</p>
       </div>
-      <p class="hint"><b>A gift they won't see coming:</b> milestone birthdays, anniversaries, family reunions, graduations and retirements. Fits any 8.5x11 frame.</p>
+      <p class="hint"><b>A gift they won't see coming:</b> milestone birthdays, the day you met, anniversaries, family reunions, graduations and retirements. Fits any 8.5x11 frame.</p>
     </div>
 
     <div id="studio">
@@ -204,7 +224,7 @@ body:not(.locked) .wm{display:none}
       <button class="btn small alt" id="s-save" type="button">Save studio settings</button>
       <p class="ok" id="s-ok" role="status"></p>
       <p class="hint">Studio settings save on this browser only. For customers, the Payhip link must also be set at the top of the script in index.html.</p>
-      <p class="hint">Sample link for pins and posts: add <b>?occasion=anniversary</b> to the page address (also birthday, reunion, graduation, newbaby, retirement).</p>
+      <p class="hint">Sample link for pins and posts: add <b>?occasion=anniversary</b> to the page address (also met, birthday, reunion, graduation, newbaby, retirement).</p>
 
       <h2 class="gap">Batch Print</h2>
       <label for="b-text">One per line: Name | YYYY-MM-DD | City</label>
@@ -242,13 +262,18 @@ var DEF={payhipUrl:PAYHIP_URL,price:PRICE,masthead:MASTHEAD,headline:'',note:'',
 function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return Object.assign({},d)}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 var S=load('dayborn.settings',DEF);if(!S.payhipUrl)S.payhipUrl=DEF.payhipUrl;
-var F=load('dayborn.form',{name:'',dob:'',city:'',note:'',occ:'birthday',tint:true,sample:false});
+var F=load('dayborn.form',{name:'',dob:'',city:'',note:'',cap:'',occ:'birthday',tint:true,sample:false});
+var PHOTO='';try{PHOTO=localStorage.getItem('dayborn.photo')||''}catch(e){}
 
 var OCC={
   birthday:{label:'Milestone Birthday',edition:'Birthday Edition',head:'{name} Arrives!',
     deck:'Family overjoyed as newest arrival greets the world on a {weekday}',
     close:'Friends and family agree: of all the news printed that day, this was the headline that mattered most.',
     note:'Happy birthday, Mom. The best news that day was you.',sample:['Margaret Ellis','1966-07-04','Savannah, Georgia']},
+  met:{label:'The Day We Met',edition:'Love Story Edition',head:'{name} Meet!',
+    deck:'Two strangers cross paths on a {weekday}, and a love story begins',
+    close:'Neither of them knew it at the time, but this was the day everything changed. The rest, as they say, is history.',
+    note:"Happy Valentine's Day. Meeting you was the best news of my life.",cap:'{name}: the day it all began.',sample:['Marcus & Jasmine','2014-02-14','Atlanta, Georgia']},
   anniversary:{label:'Anniversary',edition:'Anniversary Edition',head:'{name} Say "I Do"',
     deck:'A {weekday} to remember as two lives become one',
     close:'Years later the verdict is unanimous: it remains the best decision either of them ever made.',
@@ -367,7 +392,8 @@ function buildSheet(e,watermark){
   var mast=h('header','mast'),e1=h('div','ear'),e2=h('div','ear');
   e1.append('Vol. '+roman(e.y),h('br'),'No. '+f.doy);
   e2.append('Keepsake',h('br'),'Edition');
-  mast.append(e1,h('h1','np-title',S.masthead||DEF.masthead),e2);
+  var mt=S.masthead||DEF.masthead;if(e.occ==='met'&&mt===DEF.masthead)mt='The Love Story Gazette';
+  mast.append(e1,h('h1','np-title',mt),e2);
 
   var dl=h('div','dateline');
   dl.append(h('span','',e.city||'Special Edition'),h('span','',f.weekday+', '+f.long),h('span','',o.edition));
@@ -378,16 +404,24 @@ function buildSheet(e,watermark){
   var cols=h('div','cols'),story=h('section','story'),side=h('aside','side'),body=h('div','body');
   var where=e.city?' in '+e.city:'';
   var p1=(e.city?e.city.toUpperCase()+' — ':'')+'On '+f.weekday+', '+f.long+', '+
-    (e.occ==='anniversary'? e.name+' began their story together'+where+', and by every reliable account nothing has been quite the same since.'
+    (e.occ==='met'? e.name+' met for the very first time'+where+', and by every reliable account nothing has been quite the same since.'
+      : e.occ==='anniversary'? e.name+' began their story together'+where+', and by every reliable account nothing has been quite the same since.'
       : 'the world grew richer by exactly one. '+e.name+' arrived'+where+', and by every reliable account nothing has been quite the same since.');
   var p2='The big day was the '+ordinal(f.doy)+' day of '+e.y+', a '+f.season+' '+f.weekday+' beneath a '+f.moon.toLowerCase()+'.'+
     (f.pres?' '+f.pres+' was in the White House':'')+(f.pres&&f.stamp?' and a first-class stamp cost '+cents(f.stamp)+'.':f.pres?'.':'');
   var p3='Stargazers will note the sign of '+f.sign+(f.animal?' in the Year of the '+f.animal:'')+'. Tradition assigns the '+f.stone.toLowerCase()+
-    ' as the stone of the month and the '+f.flower.toLowerCase()+' as its flower. Those who arrived this year belong to '+f.gen+'.';
+    ' as the stone of the month and the '+f.flower.toLowerCase()+' as its flower.'+(e.occ==='met'||e.occ==='anniversary'?'':' Those who arrived this year belong to '+f.gen+'.');
   [p1,p2,p3,o.close].forEach(function(t){body.appendChild(h('p','',t))});
+  if(e.photo){
+    var fig=h('figure','photo'),im=h('img');im.src=e.photo;im.alt='Front-page photo';
+    fig.appendChild(im);
+    var cp=(e.cap||'').trim()||fill(o.cap||'{name}',e,f);
+    fig.appendChild(h('figcaption','',cp));
+    story.classList.add('has-photo');story.appendChild(fig);
+  }
   story.appendChild(body);
   if(e.note){var nb=h('div','note');nb.append(h('h3','','Special Dedication'),h('p','',e.note));story.appendChild(nb)}
-  var ann=e.occ==='anniversary',word=ann?'anniversary':'birthday',DAY=864e5;
+  var ann=e.occ==='anniversary'||e.occ==='met',word=ann?'anniversary':'birthday',DAY=864e5;
   function nth(n){var t=Date.UTC(e.y+n,e.m-1,e.d);return DAYS[new Date(t).getUTCDay()]+', '+(e.y+n)}
   var nowY=new Date().getFullYear(),again='';
   for(var yy=nowY+1;yy<nowY+15;yy++){if(new Date(Date.UTC(yy,e.m-1,e.d)).getUTCDay()===new Date(e.t).getUTCDay()){again=String(yy);break}}
@@ -399,7 +433,7 @@ function buildSheet(e,watermark){
   nums.forEach(function(r,i){var tr=h('tr');tr.dataset.r=i;var th=h('th','',r[0]);th.scope='row';tr.append(th,h('td','',r[1]));nb2.appendChild(tr)});
   nt.appendChild(nb2);
   var lower=h('div','lower solo'),extra=h('div','extra');
-  extra.append(h('h3','sec',ann?'The Years in Numbers':'A Life in Numbers'),nt);
+  extra.append(h('h3','sec',e.occ==='met'?'Our Story in Numbers':ann?'The Years in Numbers':'A Life in Numbers'),nt);
   lower.appendChild(extra);story.appendChild(lower);
 
   var rows=[['Day of the week',f.weekday],['Day of the year',f.doy+' of '+f.diy],['Star sign',f.sign]];
@@ -460,6 +494,8 @@ function fit(wrap){
   trim(side,'.hist li');
   var hs=side.querySelector('.hist');if(hs&&!hs.querySelector('li'))hs.remove();
   var lower=story.querySelector('.lower'),extra=story.querySelector('.extra'),bs=story.querySelector('.births');
+  var ph=story.querySelector('.photo img');
+  if(ph){ph.style.height='';if(lower.clientHeight<220)ph.style.height='205px'}
   if(lower.clientHeight<170)story.classList.add('tight');
   if(bs){trim(bs,'.births li');if(!bs.querySelector('li')){bs.remove();lower.classList.add('solo')}}
   trim(extra,'.holi li');
@@ -473,11 +509,11 @@ function unlocked(){return PAID||!!S.unlock||!!batch||trialOpen}
 function currentEntry(){
   var d=parseDate(F.dob),name=(F.name||'').trim();
   if(!d||!name)return null;
-  return {name:name,city:(F.city||'').trim(),note:(F.note||'').trim()||(S.note||'').trim(),occ:F.occ,y:d.y,m:d.m,d:d.d,t:d.t};
+  return {name:name,city:(F.city||'').trim(),note:(F.note||'').trim()||(S.note||'').trim(),occ:F.occ,y:d.y,m:d.m,d:d.d,t:d.t,photo:PHOTO,cap:(F.cap||'').trim()};
 }
 function sampleEntry(){
   var o=OCC[F.occ],d=parseDate(o.sample[1]);
-  return {name:o.sample[0],city:o.sample[2],note:o.note,occ:F.occ,y:d.y,m:d.m,d:d.d,t:d.t};
+  return {name:o.sample[0],city:o.sample[2],note:o.note,occ:F.occ,y:d.y,m:d.m,d:d.d,t:d.t,photo:PHOTO,cap:(F.cap||'').trim()};
 }
 function scale(){stage.style.setProperty('--s',Math.min(1,stage.clientWidth/816).toFixed(4))}
 function render(){
@@ -502,19 +538,42 @@ Object.keys(OCC).forEach(function(k){
   var b=h('button','chip',OCC[k].label);b.type='button';b.dataset.k=k;
   b.addEventListener('click',function(){setOccasion(k,true)});chips.appendChild(b);
 });
-function syncChips(){chips.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===F.occ?'true':'false')})}
+var LABELS={met:['The day you met','Where you met'],anniversary:['Wedding date','Wedding city']};
+function syncChips(){
+  chips.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===F.occ?'true':'false')});
+  var L=LABELS[F.occ]||['Date of birth','Birthplace / hometown'];
+  $('#dob-label').textContent=L[0];$('#city-label').textContent=L[1];
+}
 function setOccasion(k,fillSample){
   F.occ=k;
-  if(fillSample&&(F.sample||(!F.name&&!F.dob))){var o=OCC[k];F.name=o.sample[0];F.dob=o.sample[1];F.city=o.sample[2];F.note=o.note;F.sample=true;toForm()}
+  if(fillSample&&(F.sample||(!F.name&&!F.dob))){var o=OCC[k];F.name=o.sample[0];F.dob=o.sample[1];F.city=o.sample[2];F.note=o.note;F.cap='';F.sample=true;toForm()}
   syncChips();save('dayborn.form',F);render();
 }
-function toForm(){$('#f-name').value=F.name;$('#f-dob').value=F.dob;$('#f-city').value=F.city;$('#f-note').value=F.note;$('#f-tint').checked=!!F.tint}
+function toForm(){$('#f-name').value=F.name;$('#f-dob').value=F.dob;$('#f-city').value=F.city;$('#f-note').value=F.note;$('#f-cap').value=F.cap||'';$('#f-tint').checked=!!F.tint;syncPhoto()}
 function fromForm(){
-  F.name=$('#f-name').value;F.dob=$('#f-dob').value;F.city=$('#f-city').value;F.note=$('#f-note').value;F.tint=$('#f-tint').checked;F.sample=false;
+  F.name=$('#f-name').value;F.dob=$('#f-dob').value;F.city=$('#f-city').value;F.note=$('#f-note').value;F.cap=$('#f-cap').value;F.tint=$('#f-tint').checked;F.sample=false;
   $('#f-err').textContent=(F.dob&&!parseDate(F.dob))?'Please pick a date from 1900 up to today.':'';
   save('dayborn.form',F);later();
 }
-['#f-name','#f-dob','#f-city','#f-note'].forEach(function(s){$(s).addEventListener('input',fromForm)});
+['#f-name','#f-dob','#f-city','#f-note','#f-cap'].forEach(function(s){$(s).addEventListener('input',fromForm)});
+/* ---------- front-page photo ---------- */
+function syncPhoto(){var t=$('#photo-tools');t.hidden=!PHOTO;if(PHOTO)$('#photo-thumb').src=PHOTO}
+function setPhoto(url){PHOTO=url||'';try{if(PHOTO)localStorage.setItem('dayborn.photo',PHOTO);else localStorage.removeItem('dayborn.photo')}catch(e){}syncPhoto();render()}
+$('#f-photo').addEventListener('change',function(){
+  var file=this.files&&this.files[0],input=this;if(!file)return;
+  $('#f-err').textContent='';
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    var max=1400,w=img.naturalWidth,hh=img.naturalHeight,k=Math.min(1,max/Math.max(w,hh));
+    var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(hh*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);input.value='';
+    setPhoto(c.toDataURL('image/jpeg',.86));
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);input.value='';$('#f-err').textContent='That photo could not be opened. Please try a JPG or PNG.'};
+  img.src=url;
+});
+$('#photo-clear').addEventListener('click',function(){setPhoto('')});
 $('#f-tint').addEventListener('change',function(){F.tint=this.checked;save('dayborn.form',F);render()});
 $('#f-dob').max=iso(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
 $('#print').addEventListener('click',function(){window.print()});

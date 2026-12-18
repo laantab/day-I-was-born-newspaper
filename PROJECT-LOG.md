@@ -46,3 +46,10 @@ A vintage newspaper front page made from a name, a date of birth and a hometown.
 - An unpaid print keeps the watermark on purpose.
 - History and birthdays come live from Wikipedia and are credited at the bottom of every sheet, as its license requires.
 - To change the checkout link, price or masthead for all customers, edit the "SHOP DEFAULTS" lines near the top of the script in `index.html`.
+
+## December 18, 2026: photo and "The Day We Met"
+
+- New occasion **The Day We Met** ("Love Story Edition", masthead "The Love Story Gazette", headline "{name} Meet!"). Sample link: `?occasion=met`.
+- Buyers can add an optional **front-page photo**. It prints in vintage black and white under the headline, with an optional caption. The photo stays in the buyer's browser; nothing is uploaded.
+- Date and place labels change with the occasion (for example "The day you met" and "Where you met").
+- Love-story and anniversary pages no longer mention the couple's "generation".
